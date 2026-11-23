@@ -10,7 +10,7 @@ const unitsData = [
     googleMapsUrl: "https://maps.app.goo.gl/BUbRXApXKgTSYXKG8",
     rating: 4.8,
     reviewsCount: "1.240",
-    subbrands: ["SUPERMERCADOS +B", "THE WINE EXPERIENCE", "+B FARMA"],
+    subbrands: ["SUPERMERCADOS +B", "THE WINE EXPERIENCE"],
     thumbLocal: "./assets/Fotografias/01_Fachadas/unid-alcindo-foto-de-fachada-da-loja.webp",
     thumbOnline: "./assets/Fotografias/01_Fachadas/unid-alcindo-foto-de-fachada-da-loja.webp",
     schedule: {
@@ -145,8 +145,21 @@ function renderCards(units) {
     return;
   }
 
+  // Links verificados das marcas (ponto 5: cada marca leva à sua página/site)
+  const subbrandLinks = {
+    "THE WINE EXPERIENCE": "https://www.instagram.com/thewinebelem/",
+    "+B FARMA": "https://www.instagram.com/maisbfarma/",
+    "VILLA PLAZA": "https://www.villaplaza.com.br/",
+    "VILLA PLAZA PARK": "https://www.instagram.com/villaplazapark/"
+  };
+
   units.forEach(unit => {
-    const subbrandsHTML = unit.subbrands.join(' | ');
+    const subbrandsHTML = unit.subbrands.map(sb => {
+      const url = subbrandLinks[sb];
+      return url
+        ? `<a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${sb}</a>`
+        : sb;
+    }).join(' | ');
     const status = getStoreStatus(unit);
 
     // Ordem da semana: Segunda a Domingo
@@ -238,12 +251,23 @@ function initSearch() {
 
   searchInput.addEventListener('input', (e) => {
     const query = e.target.value.toLowerCase().trim();
+    if (!query) { renderCards(unitsData); return; }
 
-    const filtered = unitsData.filter(u => 
-      u.name.toLowerCase().includes(query) ||
-      u.address.toLowerCase().includes(query) ||
-      u.subbrands.some(sb => sb.toLowerCase().includes(query))
-    );
+    // Busca por palavras (tokens): todas precisam aparecer no nome,
+    // endereço ou subbrands; quem casa pelo nome vem primeiro.
+    const tokens = query.split(/\s+/).filter(Boolean);
+    const matches = (text) => tokens.every(t => text.includes(t));
+
+    const filtered = unitsData
+      .map(u => {
+        const nameText = u.name.toLowerCase();
+        const fullText = `${u.name} ${u.address} ${u.subbrands.join(' ')}`.toLowerCase();
+        if (!matches(fullText)) return null;
+        return { unit: u, score: matches(nameText) ? 0 : 1 };
+      })
+      .filter(Boolean)
+      .sort((a, b) => a.score - b.score)
+      .map(item => item.unit);
 
     renderCards(filtered);
 

@@ -1304,6 +1304,7 @@ body.drawer-open {
 .unit-rating{font-size:.78rem;color:var(--gold);font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:2px}
 .unit-rating .unit-reviews-count{font-size:.68rem;color:rgba(255,255,255,0.45);font-weight:400}
 .unit-tags{font-size:.65rem;color:var(--gold);font-weight:700;letter-spacing:.3px;margin:0 0 2px;line-height:1.2}
+.unit-tags a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .unit-card .unit-address{font-size:.76rem;color:#aaa;display:flex;align-items:center;gap:5px;margin:0 0 2px !important;line-height:1.3}
 .unit-card .unit-address svg{color:var(--gold);stroke:var(--gold);flex:0 0 auto}
 
