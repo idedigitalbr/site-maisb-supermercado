@@ -250,20 +250,20 @@ function initSearch() {
   if (!searchInput) return;
 
   searchInput.addEventListener('input', (e) => {
-    const query = e.target.value.toLowerCase().trim();
+    // Busca por palavras (tokens), ignorando acentos: todas precisam
+    // aparecer no nome, endereço ou subbrands; quem casa pelo nome vem primeiro.
+    const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const query = fold(e.target.value).trim();
     if (!query) { renderCards(unitsData); return; }
 
-    // Busca por palavras (tokens): todas precisam aparecer no nome,
-    // endereço ou subbrands; quem casa pelo nome vem primeiro.
     const tokens = query.split(/\s+/).filter(Boolean);
-    const matches = (text) => tokens.every(t => text.includes(t));
+    const matches = (text) => tokens.every(t => fold(text).includes(t));
 
     const filtered = unitsData
       .map(u => {
-        const nameText = u.name.toLowerCase();
-        const fullText = `${u.name} ${u.address} ${u.subbrands.join(' ')}`.toLowerCase();
+        const fullText = `${u.name} ${u.address} ${u.subbrands.join(' ')}`;
         if (!matches(fullText)) return null;
-        return { unit: u, score: matches(nameText) ? 0 : 1 };
+        return { unit: u, score: matches(u.name) ? 0 : 1 };
       })
       .filter(Boolean)
       .sort((a, b) => a.score - b.score)
