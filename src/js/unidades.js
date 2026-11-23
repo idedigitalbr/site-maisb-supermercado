@@ -147,10 +147,10 @@ function renderCards(units) {
 
   // Links verificados das marcas (ponto 5: cada marca leva à sua página/site)
   const subbrandLinks = {
-    "THE WINE EXPERIENCE": "https://www.instagram.com/thewinebelem/",
-    "+B FARMA": "https://www.instagram.com/maisbfarma/",
+    "THE WINE EXPERIENCE": "https://www.thewineexperience.com.br/",
+    "+B FARMA": "https://maisbfarma.com.br/",
     "VILLA PLAZA": "https://www.villaplaza.com.br/",
-    "VILLA PLAZA PARK": "https://www.instagram.com/villaplazapark/"
+    "VILLA PLAZA PARK": "https://villaplazapark.com.br/"
   };
 
   units.forEach(unit => {
