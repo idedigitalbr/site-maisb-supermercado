@@ -572,15 +572,19 @@ body.drawer-open {
   .hero-swiper .swiper-slide--esquenta picture { aspect-ratio: 3 / 2; }
 }
 
-/* Slide Black Friday 27 a 29: no mobile o GIF é panorâmico (2300x450) e a
-   moldura dos slides é 3:2. Sem esta regra a imagem renderiza em altura
-   automática e sobra uma faixa branca embaixo. Aqui o picture define a
-   altura (3:2, igual aos outros slides), o fundo é preto (mesma cor da
-   arte) e o contain mostra a arte inteira centralizada, sem cortar. */
+/* Slide Black Friday 27 a 29: o GIF desktop (2300x725) é mais panorâmico
+   que os outros slides (3:1) e o mobile (2300x450) é mais ainda; em altura
+   automática sobrava uma faixa branca embaixo do slide. Aqui o picture
+   define a altura (3:1 no desktop, 3:2 no mobile, igual aos outros
+   slides) e a imagem preenche a moldura: cover no desktop (corte mínimo
+   no topo/base) e contain no mobile, que mostra a arte panorâmica inteira
+   centralizada sobre o fundo preto, sem cortar as laterais. */
 .hero-swiper .swiper-slide--blackfriday { background: #000; }
+.hero-swiper .swiper-slide--blackfriday picture { position: relative; display: block; width: 100%; aspect-ratio: 3 / 1; overflow: hidden; background: #000; }
+.hero-swiper .swiper-slide--blackfriday img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
 @media (max-width: 768px) {
-  .hero-swiper .swiper-slide--blackfriday picture { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: #000; }
-  .hero-swiper .swiper-slide--blackfriday img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center center; }
+  .hero-swiper .swiper-slide--blackfriday picture { aspect-ratio: 3 / 2; }
+  .hero-swiper .swiper-slide--blackfriday img { object-fit: contain; }
 }
 
 /* ──────────────────────────────────────────────
