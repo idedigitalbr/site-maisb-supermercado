@@ -572,6 +572,17 @@ body.drawer-open {
   .hero-swiper .swiper-slide--esquenta picture { aspect-ratio: 3 / 2; }
 }
 
+/* Slide Black Friday 27 a 29: no mobile o GIF é panorâmico (2300x450) e a
+   moldura dos slides é 3:2. Sem esta regra a imagem renderiza em altura
+   automática e sobra uma faixa branca embaixo. Aqui o picture define a
+   altura (3:2, igual aos outros slides), o fundo é preto (mesma cor da
+   arte) e o contain mostra a arte inteira centralizada, sem cortar. */
+.hero-swiper .swiper-slide--blackfriday { background: #000; }
+@media (max-width: 768px) {
+  .hero-swiper .swiper-slide--blackfriday picture { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; background: #000; }
+  .hero-swiper .swiper-slide--blackfriday img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center center; }
+}
+
 /* ──────────────────────────────────────────────
    S2  SOBRE O GRUPO +B
    ────────────────────────────────────────────── */
