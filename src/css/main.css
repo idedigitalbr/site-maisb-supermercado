@@ -576,15 +576,15 @@ body.drawer-open {
    que os outros slides (3:1) e o mobile (2300x450) é mais ainda; em altura
    automática sobrava uma faixa branca embaixo do slide. Aqui o picture
    define a altura (3:1 no desktop, 3:2 no mobile, igual aos outros
-   slides) e a imagem preenche a moldura: cover no desktop (corte mínimo
-   no topo/base) e contain no mobile, que mostra a arte panorâmica inteira
-   centralizada sobre o fundo preto, sem cortar as laterais. */
+   slides) e a imagem preenche a moldura com cover (no desktop o corte é
+   mínimo, só topo/base). No mobile o arquivo já é 1536x1024 (3:2): a arte
+   panorâmica original com o fundo escuro estendido e as bordas fundidas,
+   então o cover preenche a altura toda sem cortar as laterais. */
 .hero-swiper .swiper-slide--blackfriday { background: #000; }
 .hero-swiper .swiper-slide--blackfriday picture { position: relative; display: block; width: 100%; aspect-ratio: 3 / 1; overflow: hidden; background: #000; }
 .hero-swiper .swiper-slide--blackfriday img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
 @media (max-width: 768px) {
   .hero-swiper .swiper-slide--blackfriday picture { aspect-ratio: 3 / 2; }
-  .hero-swiper .swiper-slide--blackfriday img { object-fit: contain; }
 }
 
 /* ──────────────────────────────────────────────
