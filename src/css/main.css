@@ -572,19 +572,6 @@ body.drawer-open {
   .hero-swiper .swiper-slide--esquenta picture { aspect-ratio: 3 / 2; }
 }
 
-/* Slide Black Friday 27 a 29 (republicado em 02/12 a pedido da K, só pra
-   ela fazer o print da veiculação): o GIF desktop (2300x725) é mais
-   panorâmico que os outros slides (3:1); em altura automática sobrava
-   uma faixa branca embaixo do slide. O picture define a altura (3:1 no
-   desktop, 3:2 no mobile, igual aos outros slides) e a imagem preenche
-   a moldura com cover. No mobile o arquivo já é 900x600 (3:2). */
-.hero-swiper .swiper-slide--blackfriday { background: #000; }
-.hero-swiper .swiper-slide--blackfriday picture { position: relative; display: block; width: 100%; aspect-ratio: 3 / 1; overflow: hidden; background: #000; }
-.hero-swiper .swiper-slide--blackfriday img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
-@media (max-width: 768px) {
-  .hero-swiper .swiper-slide--blackfriday picture { aspect-ratio: 3 / 2; }
-}
-
 /* Slides RBM-0011-26 (Nova Unidade Grão-Pará e Qualidade/Ofertas):
    as artes são 2300x725 (3,17:1), mais baixas que a moldura 3:1 dos
    outros slides; em altura automática sobrava um filete branco embaixo
