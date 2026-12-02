@@ -589,12 +589,15 @@ body.drawer-open {
    as artes são 2300x725 (3,17:1), mais baixas que a moldura 3:1 dos
    outros slides; em altura automática sobrava um filete branco embaixo
    (print do Willzada de 02/12). O picture fixa a moldura em 3:1 e a
-   imagem preenche a altura toda com cover (corte mínimo nas laterais).
+   imagem preenche a altura toda com cover, alinhada à ESQUERDA
+   (object-position: left): o corte cai só do lado direito e o texto
+   do lado esquerdo mantém a margem original da arte, sem ficar
+   pregado na borda (apontado pelo Willzada em 02/12).
    Sem override 3:2 no mobile por enquanto: a versão mobile oficial
    (1920x1280) ainda não foi enviada pela K; quando chegar, entra como
    <source> e ganha o override igual aos outros slides. */
 .hero-swiper .swiper-slide--fill picture { position: relative; display: block; width: 100%; aspect-ratio: 3 / 1; overflow: hidden; }
-.hero-swiper .swiper-slide--fill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+.hero-swiper .swiper-slide--fill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 
 /* ──────────────────────────────────────────────
    S2  SOBRE O GRUPO +B
