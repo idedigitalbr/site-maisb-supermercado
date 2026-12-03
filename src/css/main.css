@@ -580,11 +580,15 @@ body.drawer-open {
    (object-position: left): o corte cai só do lado direito e o texto
    do lado esquerdo mantém a margem original da arte, sem ficar
    pregado na borda (apontado pelo Willzada em 02/12).
-   Sem override 3:2 no mobile por enquanto: a versão mobile oficial
-   (1920x1280) ainda não foi enviada pela K; quando chegar, entra como
-   <source> e ganha o override igual aos outros slides. */
+   Mobile (03/12): a K enviou as artes full 1920x1080; a versão
+   mobile 3:2 (1920x1280, recomposta por IA a partir da arte
+   original, mesmo texto/foto/logo) entra como <source> e a
+   moldura vira 3:2 no mobile, igual aos outros slides. */
 .hero-swiper .swiper-slide--fill picture { position: relative; display: block; width: 100%; aspect-ratio: 3 / 1; overflow: hidden; }
 .hero-swiper .swiper-slide--fill img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+@media (max-width: 768px) {
+  .hero-swiper .swiper-slide--fill picture { aspect-ratio: 3 / 2; }
+}
 
 /* ──────────────────────────────────────────────
    S2  SOBRE O GRUPO +B
