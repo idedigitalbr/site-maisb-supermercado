@@ -1,5 +1,10 @@
 # Changelog
 
+## [2026-12-29] - Banner de Ano Novo (S1)
+- Adicionado o banner de Ano Novo na primeira posição do carrossel da home, em WebP desktop (2172 × 724) e mobile (1536 × 1152, arte original).
+- Seleção responsiva da imagem com picture/source e altura automática do carrossel para preservar as proporções das artes sem cortes nem faixas vazias.
+- Preservados os banners existentes, a ordem relativa e os controles do carrossel.
+
 ## [2.2.12] - 2026-10-21
 - **Implementação da Nova Fotografia da Fachada em Proporção 1:1 Nativa (S2 - Sobre o +B Supermercados)**:
   - Substituição da foto da fachada pelo arquivo quadrado oficial fornecido pelo cliente (`819x819`, proporção 1:1), com enquadramento perfeito da marquise, letreiro e vidraçaria.

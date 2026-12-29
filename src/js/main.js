@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (typeof Swiper !== 'undefined' && document.querySelector('.hero-swiper')) {
     new Swiper('.hero-swiper', {
       loop: true,
+      autoHeight: true,
       autoplay: { delay: 4500, disableOnInteraction: false },
       pagination: { el: '.hero-swiper .swiper-pagination', clickable: true },
       navigation: { nextEl: '.hero-swiper .swiper-button-next', prevEl: '.hero-swiper .swiper-button-prev' },
